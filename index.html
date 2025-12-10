@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart English Grade 3 - Learning Book</title>
+    <style>
+        :root {
+            --primary: #FF9F1C;
+            --secondary: #2EC4B6;
+            --accent: #E71D36;
+            --light: #FDFFFC;
+            --dark: #011627;
+            --font-main: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none; /* Prevent text selection for app-like feel */
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: #f0f8ff;
+            background-image: radial-gradient(#dfe9f3 1px, transparent 1px);
+            background-size: 20px 20px;
+            margin: 0;
+            padding: 20px;
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        /* --- Layout & Containers --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            min-height: 600px;
+        }
+
+        header {
+            background: var(--secondary);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 5px solid rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        h1 { margin: 0; font-size: 1.8rem; text-shadow: 2px 2px 0px rgba(0,0,0,0.1); }
+        h2 { color: var(--secondary); text-align: center; margin-top: 0; }
+
+        /* --- Control Bar (New) --- */
+        .control-bar {
+            background: #e0f2f1;
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .mode-label {
+            font-weight: bold;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .mode-btn {
+            padding: 8px 15px;
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            background: white;
+            color: var(--secondary);
+            font-family: var(--font-main);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .mode-btn:hover {
+            background: #e0f7fa;
+        }
+
+        .mode-btn.active {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transform: scale(1.05);
+        }
+
+        /* --- Navigation --- */
+        .home-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .lesson-card {
+            background: white;
+            border: 3px solid var(--primary);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 0 var(--primary);
+            background-color: #fff8e1;
+        }
+
+        .lesson-icon { font-size: 3rem; margin-bottom: 10px; display: block; }
+        .lesson-title { font-weight: bold; font-size: 1.2rem; color: var(--dark); }
+        .lesson-desc { font-size: 0.9rem; color: #666; }
+
+        /* --- Lesson Content --- */
+        .screen { display: none; padding: 20px; animation: fadeIn 0.5s; }
+        .screen.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .vocab-item {
+            border: 2px dashed var(--secondary);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fff;
+        }
+
+        .vocab-item:active { transform: scale(0.95); background: #e0f7fa; }
+        .vocab-img { font-size: 2.5rem; display: block; margin-bottom: 5px; }
+        .vocab-word { font-weight: bold; font-size: 1.2rem; color: var(--accent); display: block; }
+        .vocab-meaning { font-size: 0.9rem; color: #666; font-style: italic; margin-top: 5px; display: block; }
+        
+        .dialogue-box {
+            background: #fdf2e9;
+            border-left: 5px solid var(--primary);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 0 10px 10px 0;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .dialogue-box:hover { background: #fae5d3; }
+        .speaker-icon { margin-right: 15px; font-size: 1.5rem; }
+        .dialogue-content { display: flex; flex-direction: column; }
+        .dialogue-en { font-weight: bold; font-size: 1.1rem; color: var(--dark); }
+        .dialogue-vi { font-size: 0.9rem; color: #777; margin-top: 2px; }
+
+        /* --- Quiz Section --- */
+        .quiz-area {
+            background: #eef;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .question { font-size: 1.2rem; font-weight: bold; margin-bottom: 15px; }
+        
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        
+        .option-btn {
+            background: white;
+            border: 2px solid #ccc;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: var(--font-main);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option-btn:hover { background: #f0f0f0; }
+        .option-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .option-btn.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+
+        /* --- Buttons --- */
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: var(--font-main);
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+            transition: 0.1s;
+            margin: 5px;
+        }
+
+        .btn:active { transform: translateY(4px); box-shadow: none; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-secondary { background: var(--secondary); color: white; }
+        .btn-back { background: #6c757d; color: white; position: absolute; top: 15px; left: 15px; padding: 5px 15px; font-size: 0.9rem; border-radius: 5px; box-shadow: none; }
+
+        /* --- Feedback Modal --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .modal {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        
+        .score-circle {
+            width: 100px; height: 100px; background: var(--secondary);
+            border-radius: 50%; color: white;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 2rem; font-weight: bold; margin: 0 auto 20px auto;
+        }
+
+        /* Color-specific styles for Lesson 5 */
+        .color-box { width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 5px; border: 2px solid #ddd; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <button id="backBtn" class="btn btn-back" style="display:none;" onclick="goHome()">⬅ Back</button>
+        <h1>🇺🇸 Smart English Grade 3</h1>
+    </header>
+
+    <!-- CONTROL BAR -->
+    <div class="control-bar">
+        <!-- Speed Control -->
+        <div class="control-group">
+            <span class="mode-label">Tốc độ:</span>
+            <button id="btnNormal" class="mode-btn active" onclick="setReadingMode('normal')">🗣️ Tự nhiên</button>
+            <button id="btnSlow" class="mode-btn" onclick="setReadingMode('slow')">🐢 Từng từ</button>
+        </div>
+        
+        <!-- Voice Control -->
+        <div class="control-group" style="border-left: 2px solid #ccc; padding-left: 15px;">
+            <span class="mode-label">Giọng đọc:</span>
+            <button id="btnVoiceFemale" class="mode-btn active" onclick="setVoiceGender('female')">👩 Cô giáo</button>
+            <button id="btnVoiceMale" class="mode-btn" onclick="setVoiceGender('male')">👨 Thầy giáo</button>
+        </div>
+    </div>
+
+    <!-- HOME SCREEN -->
+    <div id="homeScreen" class="screen active">
+        <h2>Chọn bài học của em</h2>
+        <div class="home-menu">
+            <div class="lesson-card" onclick="startLesson(3)">
+                <span class="lesson-icon">👋</span>
+                <div class="lesson-title">Lesson 3</div>
+                <div class="lesson-desc">Hello & Spelling</div>
+            </div>
+            <div class="lesson-card" onclick="startLesson(4)">
+                <span class="lesson-icon">🔢</span>
+                <div class="lesson-title">Lesson 4</div>
+                <div class="lesson-desc">Numbers & Age</div>
+            </div>
+            <div class="lesson-card" onclick="startLesson(5)">
+                <span class="lesson-icon">🎨</span>
+                <div class="lesson-title">Lesson 5</div>
+                <div class="lesson-desc">Colors</div>
+            </div>
+        </div>
+        <div style="text-align:center; color:#666; padding: 10px;">
+            <small>Tip: Bấm vào hình hoặc chữ để nghe phát âm! 🔊</small>
+        </div>
+    </div>
+
+    <!-- LESSON SCREEN -->
+    <div id="lessonScreen" class="screen">
+        <h2 id="lessonTitle">Lesson Title</h2>
+        
+        <!-- Part 1: Vocabulary -->
+        <h3>1. Listen and Repeat (Từ vựng)</h3>
+        <div id="vocabContainer" class="vocab-grid">
+            <!-- JS will inject items here -->
+        </div>
+
+        <!-- Part 2: Sentences -->
+        <h3>2. Listen and Talk (Mẫu câu)</h3>
+        <div id="sentenceContainer">
+            <!-- JS will inject sentences here -->
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn btn-primary" onclick="startQuiz()">Làm bài kiểm tra (Start Quiz) ▶</button>
+        </div>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quizScreen" class="screen">
+        <h2>Bài kiểm tra (Quiz)</h2>
+        <div style="text-align:center; margin-bottom:10px;">Câu hỏi: <span id="currentQ">1</span>/<span id="totalQ">5</span></div>
+        <div class="quiz-area">
+            <div id="questionText" class="question">Question goes here?</div>
+            <div id="optionsContainer" class="options">
+                <!-- Options injected here -->
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- RESULT MODAL -->
+<div id="resultModal" class="modal-overlay">
+    <div class="modal">
+        <div class="score-circle" id="finalScore">100%</div>
+        <h3 id="feedbackTitle">Tuyệt vời!</h3>
+        <p id="feedbackText">Em đã làm rất tốt.</p>
+        <button class="btn btn-secondary" onclick="goHome()">Về trang chủ</button>
+        <button class="btn btn-primary" onclick="retryLesson()">Học lại</button>
+    </div>
+</div>
+
+<script>
+    // --- DATA: Content from the uploaded images ---
+    const lessonData = {
+        3: {
+            title: "Lesson 3: How are you?",
+            vocab: [
+                { word: "OK", meaning: "Ổn / Được", icon: "👌", text: "I am OK." },
+                { word: "Good", meaning: "Tốt / Ngoan", icon: "👍", text: "I am good." },
+                { word: "Fine", meaning: "Khỏe / Tốt", icon: "😊", text: "I am fine." },
+                { word: "Great", meaning: "Tuyệt vời", icon: "🤩", text: "I am great." },
+                { word: "Spell", meaning: "Đánh vần", icon: "🔤", text: "Spell your name." }
+            ],
+            sentences: [
+                { en: "Hello, How are you?", vi: "Xin chào, bạn có khỏe không?" },
+                { en: "I'm fine, thank you.", vi: "Mình khỏe, cảm ơn bạn." },
+                { en: "What's your name?", vi: "Tên của bạn là gì?" },
+                { en: "My name is Lucy.", vi: "Tên mình là Lucy." },
+                { en: "How do you spell your name?", vi: "Bạn đánh vần tên bạn thế nào?" },
+                { en: "L - U - C - Y.", vi: "L - U - C - Y." }
+            ],
+            quiz: [
+                { q: "Khi ai đó hỏi 'How are you?', em trả lời thế nào?", options: ["I'm fine.", "My name is Ben.", "It's red."], correct: 0 },
+                { q: "Từ nào có nghĩa là 'Tuyệt vời'?", options: ["OK", "Great", "Fine"], correct: 1 },
+                { q: "Đánh vần tên 'LUCY' như thế nào?", options: ["L-U-C-Y", "L-U-S-Y", "R-U-C-Y"], correct: 0 },
+                { q: "Biểu tượng 👍 nghĩa là gì?", options: ["Good", "Bad", "Sad"], correct: 0 },
+                { q: "Điền vào chỗ trống: How do you _____ your name?", options: ["spell", "smell", "speak"], correct: 0 }
+            ]
+        },
+        4: {
+            title: "Lesson 4: Numbers & Age",
+            vocab: [
+                { word: "One", meaning: "Số 1", icon: "1️⃣", text: "Number One" },
+                { word: "Two", meaning: "Số 2", icon: "2️⃣", text: "Number Two" },
+                { word: "Three", meaning: "Số 3", icon: "3️⃣", text: "Number Three" },
+                { word: "Four", meaning: "Số 4", icon: "4️⃣", text: "Number Four" },
+                { word: "Five", meaning: "Số 5", icon: "5️⃣", text: "Number Five" },
+                { word: "Six", meaning: "Số 6", icon: "6️⃣", text: "Number Six" },
+                { word: "Seven", meaning: "Số 7", icon: "7️⃣", text: "Number Seven" },
+                { word: "Eight", meaning: "Số 8", icon: "8️⃣", text: "Number Eight" },
+                { word: "Nine", meaning: "Số 9", icon: "9️⃣", text: "Number Nine" },
+                { word: "Ten", meaning: "Số 10", icon: "🔟", text: "Number Ten" }
+            ],
+            sentences: [
+                { en: "Let's count! One, two, three.", vi: "Cùng đếm nào! Một, hai, ba." },
+                { en: "How old are you?", vi: "Bạn bao nhiêu tuổi?" },
+                { en: "I'm eight years old.", vi: "Mình 8 tuổi." },
+                { en: "How old is Ben?", vi: "Ben bao nhiêu tuổi?" },
+                { en: "He is ten years old.", vi: "Cậu ấy 10 tuổi." }
+            ],
+            quiz: [
+                { q: "Số 8 trong tiếng Anh là gì?", options: ["Seven", "Eight", "Nine"], correct: 1 },
+                { q: "Kết quả của: One + Two = ?", options: ["Four", "Three", "Five"], correct: 1 },
+                { q: "Em 9 tuổi, em sẽ nói: I'm ____ years old.", options: ["nine", "six", "ten"], correct: 0 },
+                { q: "Sắp xếp theo thứ tự: Five, Six, ____, Eight.", options: ["Ten", "Seven", "Nine"], correct: 1 },
+                { q: "Nghĩa của câu 'How old are you?' là gì?", options: ["Bạn tên gì?", "Bạn bao nhiêu tuổi?", "Bạn khỏe không?"], correct: 1 }
+            ]
+        },
+        5: {
+            title: "Lesson 5: Colors",
+            vocab: [
+                { word: "Red", meaning: "Màu đỏ", color: "red", text: "It's red." },
+                { word: "Green", meaning: "Màu xanh lá", color: "green", text: "It's green." },
+                { word: "Blue", meaning: "Màu xanh dương", color: "#2196F3", text: "It's blue." },
+                { word: "Yellow", meaning: "Màu vàng", color: "#FFEB3B", text: "It's yellow." },
+                { word: "Black", meaning: "Màu đen", color: "black", text: "It's black." },
+                { word: "White", meaning: "Màu trắng", color: "white", text: "It's white." },
+                { word: "Orange", meaning: "Màu cam", color: "orange", text: "It's orange." },
+                { word: "Pink", meaning: "Màu hồng", color: "pink", text: "It's pink." }
+            ],
+            sentences: [
+                { en: "What color is it?", vi: "Nó là màu gì?" },
+                { en: "It's red.", vi: "Nó là màu đỏ." },
+                { en: "It's a yellow sun.", vi: "Đó là ông mặt trời màu vàng." },
+                { en: "Is it blue?", vi: "Nó có phải màu xanh dương không?" },
+                { en: "No, it's pink.", vi: "Không, nó là màu hồng." }
+            ],
+            quiz: [
+                { q: "Quả táo màu đỏ. Tiếng Anh là màu gì?", options: ["Blue", "Red", "Green"], correct: 1 },
+                { q: "Màu của bầu trời (Sky) thường là màu gì?", options: ["Blue", "Orange", "Black"], correct: 0 },
+                { q: "What color is a Sun (Mặt trời)?", options: ["Yellow", "Purple", "Pink"], correct: 0 },
+                { q: "Pha màu Đỏ + Trắng ra màu gì?", options: ["Black", "Pink", "Green"], correct: 1 },
+                { q: "Con mèo đen. 'Black' nghĩa là màu gì?", options: ["Trắng", "Đen", "Nâu"], correct: 1 }
+            ]
+        }
+    };
+
+    // --- STATE ---
+    let currentLessonId = null;
+    let currentQuizIndex = 0;
+    let score = 0;
+    let readingMode = 'normal'; // 'normal' | 'slow'
+    let voiceGender = 'female'; // 'female' | 'male'
+    const synth = window.speechSynthesis;
+
+    // --- CONTROL BAR FUNCTIONS ---
+    function setReadingMode(mode) {
+        readingMode = mode;
+        document.getElementById('btnNormal').className = mode === 'normal' ? 'mode-btn active' : 'mode-btn';
+        document.getElementById('btnSlow').className = mode === 'slow' ? 'mode-btn active' : 'mode-btn';
+    }
+
+    function setVoiceGender(gender) {
+        voiceGender = gender;
+        document.getElementById('btnVoiceFemale').className = gender === 'female' ? 'mode-btn active' : 'mode-btn';
+        document.getElementById('btnVoiceMale').className = gender === 'male' ? 'mode-btn active' : 'mode-btn';
+    }
+
+    // --- TTS FUNCTION (UPDATED) ---
+    function speak(text) {
+        // Cancel current speech if any
+        if (synth.speaking) {
+            synth.cancel();
+        }
+        
+        let textToSpeak = text;
+        let rate = 0.7; // Default normal rate
+
+        // Adjust for Slow/Word-by-Word Mode
+        if (readingMode === 'slow') {
+            rate = 0.5; // Slower rate
+            textToSpeak = text.replace(/ /g, ', ');
+        }
+        
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        utterance.lang = 'en-US';
+        utterance.rate = rate; 
+        utterance.pitch = 1.0; 
+
+        // Logic to select Voice based on Gender Preference
+        const voices = synth.getVoices();
+        let targetVoice = null;
+
+        // Helper to find specific voices
+        const findVoice = (keywords) => voices.find(v => keywords.some(k => v.name.includes(k)) && v.lang.includes('en'));
+
+        if (voiceGender === 'female') {
+            // Priority: Google US English -> Microsoft Zira -> Any "Female" -> Any Google US
+            targetVoice = voices.find(v => v.name === 'Google US English') ||
+                          findVoice(['Microsoft Zira', 'Samantha', 'Female']) ||
+                          voices.find(v => v.lang === 'en-US' && v.name.includes('Google'));
+        } else {
+            // Priority: Google UK English Male -> Microsoft David -> Daniel -> Any "Male"
+            targetVoice = voices.find(v => v.name.includes('Google') && v.name.includes('Male')) || 
+                          findVoice(['Microsoft David', 'Daniel', 'Male']) || 
+                          voices.find(v => v.name.includes('Google UK English Male'));
+        }
+
+        // Final Fallback: If no specific gender found, use any English voice
+        if (!targetVoice) {
+             targetVoice = voices.find(v => v.lang.includes('en-US') || v.lang.includes('en-GB'));
+        }
+
+        if (targetVoice) {
+            utterance.voice = targetVoice;
+            console.log("Speaking with voice:", targetVoice.name);
+        }
+
+        synth.speak(utterance);
+    }
+
+    // Pre-load voices on chrome (sometimes they load async)
+    window.speechSynthesis.onvoiceschanged = function() {
+        const voices = window.speechSynthesis.getVoices();
+        // console.log("Voices loaded:", voices);
+    };
+
+    // --- NAVIGATION ---
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        
+        const backBtn = document.getElementById('backBtn');
+        if (id === 'homeScreen') {
+            backBtn.style.display = 'none';
+        } else {
+            backBtn.style.display = 'block';
+        }
+    }
+
+    function goHome() {
+        document.getElementById('resultModal').style.display = 'none';
+        showScreen('homeScreen');
+    }
+
+    function retryLesson() {
+        document.getElementById('resultModal').style.display = 'none';
+        startLesson(currentLessonId);
+    }
+
+    // --- LESSON LOGIC ---
+    function startLesson(id) {
+        currentLessonId = id;
+        const data = lessonData[id];
+        document.getElementById('lessonTitle').innerText = data.title;
+
+        // Render Vocab
+        const vocabContainer = document.getElementById('vocabContainer');
+        vocabContainer.innerHTML = '';
+        data.vocab.forEach(item => {
+            const el = document.createElement('div');
+            el.className = 'vocab-item';
+            
+            // Handle color circles vs icons
+            let visual = '';
+            if (item.color) {
+                visual = `<div class="color-box" style="background:${item.color};"></div>`;
+            } else {
+                visual = `<span class="vocab-img">${item.icon}</span>`;
+            }
+
+            el.innerHTML = `
+                ${visual}
+                <span class="vocab-word">${item.word}</span>
+                <span class="vocab-meaning">${item.meaning}</span>
+            `;
+            el.onclick = () => {
+                speak(item.text || item.word);
+                // Visual feedback
+                el.style.transform = "scale(0.9)";
+                setTimeout(()=> el.style.transform = "scale(1)", 200);
+            };
+            vocabContainer.appendChild(el);
+        });
+
+        // Render Sentences
+        const sentenceContainer = document.getElementById('sentenceContainer');
+        sentenceContainer.innerHTML = '';
+        data.sentences.forEach(sentence => {
+            const el = document.createElement('div');
+            el.className = 'dialogue-box';
+            
+            let enText = typeof sentence === 'string' ? sentence : sentence.en;
+            let viText = typeof sentence === 'string' ? '' : sentence.vi;
+
+            el.innerHTML = `
+                <span class="speaker-icon">🔊</span>
+                <div class="dialogue-content">
+                    <span class="dialogue-en">${enText}</span>
+                    ${viText ? `<span class="dialogue-vi">${viText}</span>` : ''}
+                </div>
+            `;
+            el.onclick = () => speak(enText);
+            sentenceContainer.appendChild(el);
+        });
+
+        showScreen('lessonScreen');
+    }
+
+    // --- QUIZ LOGIC ---
+    function startQuiz() {
+        currentQuizIndex = 0;
+        score = 0;
+        showScreen('quizScreen');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        const data = lessonData[currentLessonId].quiz[currentQuizIndex];
+        document.getElementById('currentQ').innerText = currentQuizIndex + 1;
+        document.getElementById('totalQ').innerText = lessonData[currentLessonId].quiz.length;
+        document.getElementById('questionText').innerText = data.q;
+
+        const optionsDiv = document.getElementById('optionsContainer');
+        optionsDiv.innerHTML = '';
+
+        data.options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(index, btn);
+            optionsDiv.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedIndex, btnElement) {
+        const data = lessonData[currentLessonId].quiz[currentQuizIndex];
+        const buttons = document.querySelectorAll('.option-btn');
+        
+        // Disable all buttons
+        buttons.forEach(b => b.disabled = true);
+
+        if (selectedIndex === data.correct) {
+            btnElement.classList.add('correct');
+            score++;
+            playSound('correct');
+        } else {
+            btnElement.classList.add('wrong');
+            // Highlight correct one
+            buttons[data.correct].classList.add('correct');
+            playSound('wrong');
+        }
+
+        setTimeout(() => {
+            currentQuizIndex++;
+            if (currentQuizIndex < lessonData[currentLessonId].quiz.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }, 1500);
+    }
+
+    function showResults() {
+        const total = lessonData[currentLessonId].quiz.length;
+        const percentage = Math.round((score / total) * 100);
+        
+        document.getElementById('finalScore').innerText = score + "/" + total;
+        
+        const title = document.getElementById('feedbackTitle');
+        const text = document.getElementById('feedbackText');
+
+        if (percentage === 100) {
+            title.innerText = "Xuất sắc! 🌟";
+            text.innerText = "Em đã thuộc bài rất kỹ. Tiếp tục phát huy nhé!";
+            playSound('win');
+        } else if (percentage >= 60) {
+            title.innerText = "Làm tốt lắm! 😊";
+            text.innerText = "Em đã hiểu bài, nhưng hãy cố gắng để đúng hết nhé.";
+            playSound('win');
+        } else {
+            title.innerText = "Cố gắng lên! 💪";
+            text.innerText = "Em hãy ôn lại bài học và làm lại bài kiểm tra nhé.";
+        }
+
+        document.getElementById('resultModal').style.display = 'flex';
+    }
+
+    // Basic Sound Effects
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    
+    function playSound(type) {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(1000, audioCtx.currentTime + 0.1);
+            gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.3);
+        } else if (type === 'wrong') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+            osc.frequency.linearRampToValueAtTime(100, audioCtx.currentTime + 0.2);
+            gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.3);
+        } else if (type === 'win') {
+            [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+                setTimeout(() => {
+                    const o = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    o.connect(g);
+                    g.connect(audioCtx.destination);
+                    o.frequency.value = freq;
+                    g.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    o.start();
+                    o.stop(audioCtx.currentTime + 0.3);
+                }, i * 100);
+            });
+        }
+    }
+
+</script>
+
+</body>
+</html>
